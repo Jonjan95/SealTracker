@@ -503,6 +503,7 @@ events:SetScript("OnEvent", function(_, event, arg1, _, arg3)
         CreateUI()
         ns.ApplySettings()
         if ns.CreateMinimapButton then ns.CreateMinimapButton() end
+        if ns.InitFury then ns.InitFury() end
     elseif event == "PLAYER_ENTERING_WORLD" then
         if not scannedNames then
             scannedNames = true
@@ -534,9 +535,11 @@ function ns.Status()
     Print("display " .. status .. ".")
     Print("Echo known for: " .. table.concat(known, ", "))
     Print("current seal: " .. tostring(activeKey) .. ", Unsealed Wrath known: " .. tostring(HasUnsealedWrath()))
+    if ns.FuryStatus then Print(ns.FuryStatus()) end
 end
 
 function ns.ResetPosition()
     db.point, db.relativePoint, db.x, db.y, db.scale = defaults.point, defaults.relativePoint, defaults.x, defaults.y, defaults.scale
     ns.ApplySettings()
+    if ns.ResetFuryPosition then ns.ResetFuryPosition() end
 end

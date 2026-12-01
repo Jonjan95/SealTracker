@@ -13,6 +13,10 @@ WoW Forever hides seal and Echo buffs from addons in combat. Instead of guessing
 
 Tracked seals: Command, Righteousness, Wisdom, Fury, Justice, Light and the Crusader. Echo IDs for Command, Righteousness and Wisdom are built in. Others are found by spell name at login, or learned the first time the Echo is on you out of combat.
 
+## Righteous Fury reminder (Prot)
+
+On Protection, a pulsing Righteous Fury icon with "No Righteous Fury!" shows while you don't have it, and a warning sound plays if you enter combat without it. The game hides buffs from addons in combat, so the buff is read out of combat; in combat the reminder still clears when you cast Righteous Fury and comes back when you die.
+
 ## Options
 
 Open them with the minimap button, the addon list button by the minimap, or `/st`.
@@ -21,6 +25,7 @@ Open them with the minimap button, the addon list button by the minimap, or `/st
 - Show leftover Echo dots above the icon
 - Hide when no seal is up (once locked)
 - Show minimap button
+- Righteous Fury reminder (Prot), and its sound on entering combat
 - Size, reset position, print status
 
 Commands: `/st` (options), `/st status`, `/st reset`, `/st minimap`.

@@ -16,7 +16,7 @@ end
 
 local function CreatePanel()
     panel = CreateFrame("Frame", "SealTrackerOptions", UIParent, "BasicFrameTemplateWithInset")
-    panel:SetSize(300, 268)
+    panel:SetSize(300, 324)
     panel:SetPoint("CENTER")
     panel:SetFrameStrata("DIALOG")
     panel:SetMovable(true)
@@ -33,7 +33,10 @@ local function CreatePanel()
     panel.title:SetText("Seal Tracker")
 
     local db = ns.db
-    local function Changed() ns.ApplySettings(); ns.UpdateVisibility() end
+    local function Changed()
+        ns.ApplySettings(); ns.UpdateVisibility()
+        if ns.UpdateFury then ns.UpdateFury() end
+    end
     panel.checks = {
         Checkbox(panel, "Lock position", -34,
             function() return db.locked end, function(v) db.locked = v; Changed() end),
@@ -44,6 +47,10 @@ local function CreatePanel()
         Checkbox(panel, "Show minimap button", -118,
             function() return not db.minimap.hide end,
             function(v) db.minimap.hide = not v; ns.UpdateMinimapButton() end),
+        Checkbox(panel, "Righteous Fury reminder (Prot)", -146,
+            function() return db.furyReminder end, function(v) db.furyReminder = v; Changed() end),
+        Checkbox(panel, "Sound when entering combat without it", -174,
+            function() return db.furySound end, function(v) db.furySound = v end),
     }
 
     -- Older slider template first; a plain slider if this client dropped it
@@ -59,7 +66,7 @@ local function CreatePanel()
         local label = slider:CreateFontString(slider:GetName() .. "Text", "OVERLAY", "GameFontHighlight")
         label:SetPoint("BOTTOM", slider, "TOP", 0, 2)
     end
-    slider:SetPoint("TOPLEFT", 24, -168)
+    slider:SetPoint("TOPLEFT", 24, -224)
     slider:SetWidth(250)
     slider:SetMinMaxValues(0.5, 2.5)
     slider:SetValueStep(0.05)
